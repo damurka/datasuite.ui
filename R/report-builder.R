@@ -351,7 +351,9 @@ report_questions <- function(..., title = report_tx("Interpretations", "Interpr\
     lines <- vapply(items, function(q) .rb_in(q, lang), character(1))
     paste0("<b>", .rb_in(title, lang), "</b><br>", paste0(dot, " ", lines, collapse = "<br>"))
   })
-  report_note(do.call(report_tx, unname(text)))
+  block <- report_note(do.call(report_tx, unname(text)))
+  block$prompt <- TRUE
+  block
 }
 
 #' Every block of a report

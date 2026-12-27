@@ -933,7 +933,7 @@ a new theme is one CSS block. **Never hard-code a brand colour in a component.**
 
 ## 12. The React side
 
-R function -> React component (from `@quire/components`: `datasuite-ui-kit/packages/components/src/components/*.tsx`), all registered in `js/src/index.ts` under `window.jsmodule["@/countdown"]` and created from R by `cd_react_element("<Name>", props)`.
+R function -> React component (from `@quire/components`: `quire/packages/components/src/components/*.tsx`), all registered in `js/src/index.ts` under `window.jsmodule["@/countdown"]` and created from R by `cd_react_element("<Name>", props)`.
 
 | R | React component | Notes |
 | --- | --- | --- |
@@ -1011,6 +1011,7 @@ The engine is this package's (`R/report-builder.R`, `report-export.R`, `report-d
 | `report_context(draw, asset_get, asset_set, chart_options, fields, years, regions, flag)` | one dataset's data for the engine: how to draw a block, where pictures are kept, saved chart options, field values, years, regions, a flag |
 | `as_report_context(x)` | a generic: turns a dataset into a context (methods for `report_context` and `NULL`; apps add theirs) |
 | `report_kind(type, group, label, indicators, levels, variants, year, regional, groups, tall)` | one kind of chart or table, for `report_register(kinds = )` |
+| `report_from_json(path)` | a report template written as a JSON file, as the list a template written in R gives |
 
 | `report_presets(lang = "en", group)` (cd2030.core) | the standard reports, in analysis order: `list(name, description, kind, design, cover, blocks)` for a document, `slides` in place of `blocks` for a deck |
 | `report_block_kinds(group)` (cd2030.core) | the kinds of chart and table: `type`, `group`, `label`, `indicators` (`"analysis"`, a vector or NULL), `levels`, `variants`, `year`, `regional`, `tall`; sorted by analysis step |

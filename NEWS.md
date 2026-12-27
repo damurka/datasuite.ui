@@ -1,3 +1,11 @@
+# datasuite.ui 0.5.3
+
+* The message a chart shows in its place (what is missing and what to do about it) is written on several lines;
+  a long one ran off both sides of the chart.
+* `report_from_json()` reads a report template from a JSON file, so a template can be written without R.
+* The questions of a template (`report_questions()`) are marked as a prompt, so the builder can offer to write
+  their answers.
+
 # datasuite.ui 0.5.2
 
 * The Reports page lists the dataset's reports and the standard reports again, and the builder has its kinds of
@@ -48,7 +56,7 @@
 # datasuite.ui 0.4.3
 
 * The React components (sidebar, header, inputs, chips, wizard, chart options...) now come from `@quire/components`
-  (datasuite-ui-kit's `packages/components`), so other hosts than Shiny can use them; the apps see the same components
+  (quire's `packages/components`), so other hosts than Shiny can use them; the apps see the same components
   under `@/countdown` as before. `js/` keeps the Shiny glue (the AI bridge, spinners, tab switches, dialogs).
 * Charts and tables already on screen are drawn again in the new language when the language changes. The session's
   language now exists from the start (shiny.i18n made it on the first change, so what was drawn before the first change

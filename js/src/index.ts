@@ -33,7 +33,7 @@ import {
   shinyHost,
 } from "@quire/components";
 
-// The components come from @quire/components (datasuite-ui-kit), whose host is Shiny by default; the header's Ask AI
+// The components come from @quire/components (quire), whose host is Shiny by default; the header's Ask AI
 // button goes to the AI bridge here (aibridge.ts).
 setUiHost({ ...shinyHost, askAi });
 

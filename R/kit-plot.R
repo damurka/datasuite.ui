@@ -25,12 +25,13 @@ cd_plot_client_height <- function(fallback) {
 # ggplot it gives is drawn (from its kept build, kit-chart-build.R), a recorded plot (.ds_capture_plot()) replayed, and
 # a plot drawn with base graphics while it ran is already on the device.
 cd_render_plot <- function(expr, height = function() cd_plot_client_height(400)) {
-  # Helper function to generate an error plot
+  # Helper function to generate an error plot. A long message (what is missing and what to do about it) is
+  # written on several lines; one line of it would run off both sides of the chart.
   generate_error_plot <- function(message, color = 'red') {
     graphics::plot.new()
     graphics::text(
       x = 0.5, y = 0.5,
-      labels = message,
+      labels = paste(strwrap(message, width = 70), collapse = "\n"),
       cex = 1.2, col = color
     )
   }
